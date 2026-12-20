@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Адреси в радіусі — багатошарова модель</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Адреси в радіусі — Черкаська область</h1>
+  <p>Введи координати центру й радіус або просто клацни по карті. Адреси рахує багатошарова модель: багато незалежних версій програми, а потім голосування між ними. Дані — OpenStreetMap.</p>
+</header>
+
+<div class="wrap">
+  <div class="panel">
+    <label for="coords">Координати центру</label>
+    <input id="coords" placeholder="49.4444, 32.0598" value="49.4444, 32.0598">
+    <div class="hint">Широта, довгота — можна вставити прямо з Google Maps.</div>
+    <button class="secondary" id="locate" style="width:100%;margin-top:8px">📍 Моє місцезнаходження</button>
+
+    <label for="radius">Радіус</label>
+    <div class="row">
+      <input id="radius" type="number" min="1" step="any" value="500">
+      <select id="unit">
+        <option value="1">м</option>
+        <option value="1000">км</option>
+      </select>
+    </div>
+    <div class="hint">До 10 км. Чим більший радіус, тим довше відповідає сервер.</div>
+
+    <details id="model-settings">
+      <summary>Налаштування моделі</summary>
+      <label class="inline"><input type="checkbox" id="opt-programs" checked> 10 моїх програм (map, map_test…map_test9)</label>
+      <label for="opt-n">Згенерованих версій</label>
+      <input id="opt-n" type="number" min="0" max="1000" step="1" value="100">
+      <label for="opt-method">Другий рівень</label>
+      <select id="opt-method">
+        <option value="wvote">зважене голосування</option>
+        <option value="vote">просте голосування</option>
+      </select>
+      <label for="opt-k">Поріг голосування, %</label>
+      <input id="opt-k" type="number" min="1" max="100" step="1" value="50">
+      <label for="opt-seed">Зерно генератора</label>
+      <input id="opt-seed" value="12345">
+      <div class="hint">Те саме зерно, коло й дані OpenStreetMap дають той самий результат. Значення за замовчуванням такі ж, як у стенді map_test11.</div>
+    </details>
+
+    <button class="primary" id="go">Знайти адреси</button>
+    <div id="status"></div>
+  </div>
+  <div class="mapcol">
+    <div id="map"></div>
+    <div class="legend">
+      <span><i style="background:#1b7f3b"></i>знайшли ≥ 90% версій</span>
+      <span><i style="background:#2f6fb3"></i>від порогу до 90%</span>
+      <label class="inline"><input type="checkbox" id="show-rejected"> <i style="background:#98a2b3"></i>показати відкинуті моделлю</label>
+    </div>
+  </div>
+</div>
+
+<div class="panel block hidden" id="model-box">
+  <h2>Як модель отримала результат</h2>
+  <div id="model-summary"></div>
+  <details>
+    <summary>Результати окремих версій першого рівня</summary>
+    <div class="tablebox small" id="versions-table"></div>
+  </details>
+</div>
+
+<div class="results panel block">
+  <div class="results-head">
+    <h2 id="count">Адреси</h2>
+    <input id="filter" placeholder="Фільтр (вулиця, номер…)">
+    <button class="secondary" id="copy">Копіювати</button>
+    <button class="secondary" id="csv">Завантажити CSV</button>
+  </div>
+  <div class="tablebox">
+    <table>
+      <thead><tr>
+        <th data-k="i">№</th>
+        <th data-k="city">Населений пункт</th>
+        <th data-k="street">Вулиця</th>
+        <th data-k="house">Будинок</th>
+        <th data-k="dist">Відстань, м</th>
+        <th data-k="support" title="Яка частка версій першого рівня знайшла цю адресу">Впевненість</th>
+        <th data-k="lat">Координати</th>
+      </tr></thead>
+      <tbody id="tbody"><tr><td colspan="7" class="empty">Ще нічого не шукали.</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<script src="js/model.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
