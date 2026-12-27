@@ -27,7 +27,7 @@
 ## Сервери
 
 Дані: `overpass-api.de`, `overpass.kumi.systems`, `overpass.private.coffee` (запит іде на всі, береться найшвидша відповідь).
-Підложка карти: Esri, як у `map`.
+Підложка карти: OpenStreetMap (актуальні назви вулиць); супутниковий шар — Esri.
 
 ## Файли
 
