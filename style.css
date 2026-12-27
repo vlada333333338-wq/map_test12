@@ -41,7 +41,8 @@ table { width: 100%; border-collapse: collapse; font-size: 14px; }
 th, td { padding: 7px 10px; border-bottom: 1px solid #eceef2; text-align: left; }
 th { position: sticky; top: 0; background: #f8f9fb; font-size: 12px; text-transform: uppercase; letter-spacing: .03em; color: #475467; cursor: pointer; user-select: none; }
 #tbody tr:hover { background: #f0f5fb; cursor: pointer; }
-td.num { text-align: right; font-variant-numeric: tabular-nums; }
+th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+td.num + td { padding-left: 18px; }
 td.muted { color: #667085; font-size: 12px; white-space: normal; }
 .empty { padding: 20px; text-align: center; color: #667085; }
 .hidden { display: none !important; }
