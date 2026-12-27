@@ -9,9 +9,10 @@ const OVERPASS = [
 const MAX_RADIUS = 10000;   // як у стенді: більше — забагато даних для одного запиту
 
 const map = L.map("map").setView([49.25, 31.6], 8);
-const baseMap = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
+// Підкладка OpenStreetMap: актуальні назви вулиць (у підкладці Esri лишалися старі — Леніна, Фрунзе тощо)
+const baseMap = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
   maxZoom: 19,
-  attribution: 'Карта &copy; Esri · Адреси &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
 }).addTo(map);
 const satellite = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
   maxZoom: 19, attribution: "Tiles &copy; Esri",
